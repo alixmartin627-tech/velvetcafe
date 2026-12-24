@@ -7,93 +7,47 @@
 :root{--bg:#0d0a08;--side:#15110e;--card:#1c1612;--gold:#d4a373;--txt:#f5ebe0;--mut:#a39587}
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
 body{background:var(--bg);color:var(--txt);display:flex;min-height:100vh}
-.sidebar{width:240px;background:var(--side);border-right:1px solid #2b221c;padding:25px 18px;display:flex;flex-direction:column;position:fixed;height:100vh;z-index:50;transition:.3s}
-.logo{font-size:1.5rem;font-weight:800;margin-bottom:35px;cursor:pointer;padding-left:10px}.logo span{color:var(--gold)}
-.nav-item{background:none;border:none;color:var(--mut);text-align:left;padding:13px 15px;margin-bottom:8px;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:10px}
+.sidebar{width:230px;background:var(--side);border-right:1px solid #2b221c;padding:24px 16px;display:flex;flex-direction:column;position:fixed;height:100vh;z-index:50;transition:.3s}
+.logo{font-size:1.4rem;font-weight:800;margin-bottom:30px;cursor:pointer;padding-left:8px}.logo span{color:var(--gold)}
+.nav-item{background:none;border:none;color:var(--mut);text-align:left;padding:12px 14px;margin-bottom:6px;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;transition:.2s}
 .nav-item:hover,.nav-item.act{background:rgba(212,163,115,.15);color:var(--gold)}
-.side-foot{margin-top:auto;font-size:.8rem;color:var(--mut);padding:12px;background:#0d0a08;border-radius:10px;text-align:center}
-.main{margin-left:240px;flex:1;padding:35px 5%;width:calc(100% - 240px)}
-.m-top{display:none;justify-content:space-between;align-items:center;margin-bottom:20px;background:var(--side);padding:12px 18px;border-radius:12px}
-.m-btn{background:var(--gold);color:#0d0a08;border:none;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+.main{margin-left:230px;flex:1;padding:30px 5%;width:calc(100% - 230px)}
+.m-top{display:none;justify-content:space-between;align-items:center;margin-bottom:18px;background:var(--side);padding:12px 16px;border-radius:10px}
 .page{display:none;animation:fade .3s}.page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{padding:65px 6%;border-radius:22px;background:linear-gradient(135deg,rgba(13,10,8,.82),rgba(44,30,22,.75)),url('https://pexels.com') center/cover;border:1px solid #2b221c;margin-bottom:30px}
-.hero h1{font-size:2.7rem;margin-bottom:12px}.hero p{color:#e0d5c8;max-width:520px;margin-bottom:25px;line-height:1.6}
-.btn{background:var(--gold);color:#0d0a08;padding:12px 24px;border-radius:30px;border:none;font-weight:700;cursor:pointer;transition:.2s}
-.btn:hover{transform:scale(1.03)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
-.stat-box{background:var(--card);padding:20px;border-radius:16px;border:1px solid #2b221c}
-.stat-box h3{color:var(--gold);font-size:1.5rem;margin-bottom:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
-.card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid #2b221c}
-.card img{width:100%;height:165px;object-fit:cover}
-.c-in{padding:16px}.c-top{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{padding:55px 6%;border-radius:20px;background:linear-gradient(135deg,rgba(13,10,8,.82),rgba(44,30,22,.75)),url('https://pexels.com') center/cover;border:1px solid #2b221c;margin-bottom:25px}
+.hero h1{font-size:2.5rem;margin-bottom:10px}.hero p{color:#e0d5c8;max-width:500px;margin-bottom:20px}
+.btn{background:var(--gold);color:#0d0a08;padding:11px 22px;border-radius:25px;border:none;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid #2b221c}
+.card img{width:100%;height:155px;object-fit:cover}
+.c-in{padding:15px}.c-top{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700}
 .price{color:var(--gold)}
-.box{max-width:520px;background:var(--card);padding:28px;border-radius:18px;border:1px solid #2b221c}
-input,select{width:100%;padding:12px;margin:8px 0 15px;background:#0d0a08;border:1px solid #2b221c;color:var(--txt);border-radius:10px}
-@media(max-width:800px){
-  .sidebar{left:-250px}.sidebar.open{left:0}
-  .main{margin-left:0;width:100%}.m-top{display:flex}
-}
+.box{max-width:500px;background:var(--card);padding:25px;border-radius:16px;border:1px solid #2b221c}
+input,select{width:100%;padding:11px;margin:6px 0 14px;background:#0d0a08;border:1px solid #2b221c;color:var(--txt);border-radius:8px}
+@media(max-width:800px){.sidebar{left:-240px}.sidebar.open{left:0}.main{margin-left:0;width:100%}.m-top{display:flex}}
 </style>
 </head>
 <body>
 <aside class="sidebar" id="side">
   <div class="logo" onclick="go('home')">VELVET<span>BEAN</span></div>
-  <button class="nav-item act" onclick="go('home',this)">🏠 Home</button>
-  <button class="nav-item" onclick="go('menu',this)">☕ Full Menu</button>
-  <button class="nav-item" onclick="go('about',this)">📖 Our Story</button>
-  <button class="nav-item" onclick="go('book',this)">📅 Book Table</button>
-  <button class="nav-item" onclick="go('cart',this)">🛒 Order Cart (<span id="cnt">0</span>)</button>
-  <div class="side-foot">Open Daily<br><strong style="color:var(--gold)">7:00 AM – 8:00 PM</strong></div>
+  <button class="nav-item act" onclick="go('home',this)">Home</button>
+  <button class="nav-item" onclick="go('menu',this)">Full Menu</button>
+  <button class="nav-item" onclick="go('book',this)">Book Table</button>
+  <button class="nav-item" onclick="go('cart',this)">Cart (<span id="cnt">0</span>)</button>
 </aside>
 <main class="main">
-  <div class="m-top">
-    <div style="font-weight:800">VELVET<span style="color:var(--gold)">BEAN</span></div>
-    <button class="m-btn" onclick="document.getElementById('side').classList.toggle('open')">☰ Menu</button>
-  </div>
+  <div class="m-top"><b>VELVET<span style="color:var(--gold)">BEAN</span></b><button class="btn" style="padding:6px 12px" onclick="document.getElementById('side').classList.toggle('open')">Menu</button></div>
   <div id="home" class="page active">
-    <div class="hero">
-      <h1>Artisan Coffee &amp; Bakery</h1>
-      <p>Small-batch roasted beans and freshly baked French pastries crafted daily in the heart of the city.</p>
-      <button class="btn" onclick="go('menu',document.querySelectorAll('.nav-item')[1])">Explore Full Menu</button>
-    </div>
-    <div class="stats">
-      <div class="stat-box"><h3>4.9 ★</h3><p style="color:var(--mut)">Google Customer Rating</p></div>
-      <div class="stat-box"><h3>100%</h3><p style="color:var(--mut)">Organic Single-Origin Beans</p></div>
-      <div class="stat-box"><h3>15 Min</h3><p style="color:var(--mut)">Fast Pickup Preparation</p></div>
-    </div>
+    <div class="hero"><h1>Artisan Coffee &amp; Bakery</h1><p>Small-batch roasted beans and freshly baked French pastries crafted daily.</p><button class="btn" onclick="go('menu',document.querySelectorAll('.nav-item')[1])">Explore Menu</button></div>
   </div>
-  <div id="menu" class="page">
-    <h2>Signature Menu</h2>
-    <div class="grid" id="items"></div>
-  </div>
-  <div id="about" class="page">
-    <div class="box">
-      <h2 style="color:var(--gold);margin-bottom:14px">Our Story &amp; Location</h2>
-      <p style="color:var(--mut);line-height:1.7;margin-bottom:15px">Founded in 2020, Velvet Bean sources direct-trade beans from sustainable farms and roasts them in small batches every morning.</p>
-      <p style="color:var(--txt)"><strong>Address:</strong> 124 Main Street, Downtown District</p>
-    </div>
-  </div>
-  <div id="book" class="page">
-    <div class="box">
-      <h2 style="color:var(--gold);margin-bottom:14px">Reserve a Table</h2>
-      <input placeholder="Your Full Name">
-      <input type="date">
-      <select><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option></select>
-      <button class="btn" style="width:100%" onclick="alert('Table Reserved! We look forward to hosting you.')">Confirm Booking</button>
-    </div>
-  </div>
-  <div id="cart" class="page">
-    <div class="box">
-      <h2 style="color:var(--gold);margin-bottom:14px">Your Pickup Order</h2>
-      <div id="clist" style="color:var(--mut);margin-bottom:15px">Your cart is empty.</div>
-      <div style="font-weight:800;margin-bottom:15px">Total: $<span id="tot">0.00</span></div>
-      <button class="btn" style="width:100%" onclick="checkout()">Send Order</button>
-    </div>
-  </div>
+  <div id="menu" class="page"><h2>Signature Menu</h2><div class="grid" id="items"></div></div>
+  <div id="book" class="page"><div class="box"><h2 style="color:var(--gold);margin-bottom:12px">Reserve a Table</h2><input id="bname" placeholder="Your Full Name"><input id="bdate" type="date"><select id="bguests"><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option></select><button class="btn" style="width:100%" onclick="sendBooking()">Confirm Booking</button></div></div>
+  <div id="cart" class="page"><div class="box"><h2 style="color:var(--gold);margin-bottom:12px">Pickup Order</h2><input id="cname" placeholder="Your Name"><div id="clist" style="color:var(--mut);margin-bottom:12px">Cart is empty.</div><div style="font-weight:800;margin-bottom:14px">Total: $<span id="tot">0.00</span></div><button class="btn" style="width:100%" onclick="checkout()">Send Order</button></div></div>
 </main>
 <script>
+const SB_URL="https://supabase.co";
+const SB_KEY="sb_publishable_rukQHW5mmsKLgnVafVNWTg_BPRRBznD";
 const data=[
   {n:"Honey Oat Latte",p:5.5,img:"https://pexels.com"},
   {n:"Vanilla Cold Brew",p:5.25,img:"https://pexels.com"},
@@ -102,20 +56,24 @@ const data=[
 ];
 let cart=[];
 document.getElementById('items').innerHTML=data.map((x,i)=>`<div class="card"><img src="${x.img}"><div class="c-in"><div class="c-top"><span>${x.n}</span><span class="price">$${x.p.toFixed(2)}</span></div><button class="btn" style="width:100%;padding:8px" onclick="add(${i})">+ Add to Cart</button></div></div>`).join('');
-function go(id,btn){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('act'));
-  if(btn)btn.classList.add('act');
-  document.getElementById('side').classList.remove('open');
+function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');document.getElementById('side').classList.remove('open');}
+function add(i){cart.push(data[i]);renderCart();}
+function renderCart(){document.getElementById('cnt').innerText=cart.length;document.getElementById('clist').innerHTML=cart.length?cart.map(c=>`<div>• ${c.n} ($${c.p.toFixed(2)})</div>`).join(''):'Cart is empty.';document.getElementById('tot').innerText=cart.reduce((s,c)=>s+c.p,0).toFixed(2);}
+async function saveToDB(customer_name,details){
+  const res=await fetch(`${SB_URL}/rest/v1/orders`,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":`Bearer ${SB_KEY}`,"Content-Type":"application/json"},body:JSON.stringify({customer_name,details})});
+  return res.ok;
 }
-function add(i){cart.push(data[i]);renderCart()}
-function renderCart(){
-  document.getElementById('cnt').innerText=cart.length;
-  document.getElementById('clist').innerHTML=cart.length?cart.map(c=>`<div>• ${c.n} ($${c.p.toFixed(2)})</div>`).join(''):'Your cart is empty.';
-  document.getElementById('tot').innerText=cart.reduce((s,c)=>s+c.p,0).toFixed(2);
+async function sendBooking(){
+  const n=document.getElementById('bname').value.trim(),d=document.getElementById('bdate').value,g=document.getElementById('bguests').value;
+  if(!n||!d)return alert('Enter your name and date!');
+  if(await saveToDB(n,`Table Booking: ${g} on ${d}`)){alert('Booking Saved to Database!');document.getElementById('bname').value='';}else alert('Error saving!');
 }
-function checkout(){if(!cart.length)return alert('Add items first!');alert('Order Sent! Ready in 15 mins.');cart=[];renderCart();}
+async function checkout(){
+  const n=document.getElementById('cname').value.trim();
+  if(!cart.length)return alert('Add items first!');if(!n)return alert('Enter your name!');
+  const summary=cart.map(c=>c.n).join(', ')+` | Total: $${document.getElementById('tot').innerText}`;
+  if(await saveToDB(n,`Pickup Order: ${summary}`)){alert('Order Sent & Saved to Database!');cart=[];renderCart();document.getElementById('cname').value='';}else alert('Error sending!');
+}
 </script>
 </body>
 </html>
